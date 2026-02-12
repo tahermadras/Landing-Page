@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hussain - Graphic Designer & Art Director</title>
+    <meta name="description" content="Premium graphic design portfolio of Hussain - Crafting digital chaos into order">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon': {
+                            DEFAULT: '#CCFF00',
+                            dark: '#A8D900',
+                            light: '#E0FF4D',
+                        },
+                        'dark': {
+                            DEFAULT: '#0A0A0A',
+                            lighter: '#1A1A1A',
+                            card: '#141414',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white dark:bg-dark text-gray-900 dark:text-white transition-colors duration-300 overflow-x-hidden">
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+    <div class="cursor-dot hidden md:block" id="cursor-dot"></div>
+
+    <!-- Noise Overlay -->
+    <div class="fixed inset-0 bg-noise pointer-events-none z-50"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 nav-spacer" id="navbar">
+        <div class="glass border-b border-gray-200/10 dark:border-white/10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo - Creative Design -->
+                    <a href="#" class="logo-container font-display font-black text-2xl tracking-tighter relative group">
+                        <span class="logo-text relative z-10">HUSSAIN</span>
+                        <span class="logo-stroke absolute inset-0 text-transparent" aria-hidden="true">HUSSAIN</span>
+                        <span
+                            class="logo-underline absolute -bottom-1 left-0 w-0 h-0.5 bg-neon transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#work"
+                            class="nav-link relative text-sm font-medium hover:text-neon transition-colors">WORK</a>
+                        <a href="#about"
+                            class="nav-link relative text-sm font-medium hover:text-neon transition-colors">ABOUT</a>
+                        <a href="#contact"
+                            class="nav-link relative text-sm font-medium hover:text-neon transition-colors">CONTACT</a>
+                    </div>
+
+                    <!-- Right Side -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Dark Mode Toggle -->
+                        <button id="theme-toggle"
+                            class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+                            aria-label="Toggle theme">
+                            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        </button>
+
+                        <!-- CTA Button -->
+                        <a href="#contact"
+                            class="hidden md:inline-flex items-center px-6 py-2.5 bg-neon text-dark font-semibold text-sm rounded-full hover:bg-neon-dark transition-all glow-hover">
+                            Let's Talk
+                        </a>
+
+                        <!-- Mobile Menu Button -->
+                        <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Open menu">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Space After Header -->
+    <div class="h-8 md:h-12"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-30 bg-white dark:bg-dark transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#work" class="text-2xl font-display font-bold mobile-link">WORK</a>
+            <a href="#about" class="text-2xl font-display font-bold mobile-link">ABOUT</a>
+            <a href="#contact" class="text-2xl font-display font-bold mobile-link">CONTACT</a>
+            <a href="#contact" class="mt-8 px-8 py-3 bg-neon text-dark font-semibold rounded-full">Let's Talk</a>
+        </div>
+        <button id="mobile-menu-close" class="absolute top-6 right-6 p-2" aria-label="Close menu">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 right-0 w-96 h-96 bg-neon/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-72 h-72 bg-neon/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="hero-content">
+                    <div class="overflow-hidden mb-4">
+                        <h1
+                            class="font-display font-black text-6xl md:text-8xl lg:text-9xl leading-none tracking-tighter hero-title">
+                            HUS<br>
+                            <span class="text-neon">SAIN</span>
+                        </h1>
+                    </div>
+
+                    <div class="overflow-hidden mb-6">
+                        <p class="text-xl md:text-2xl font-light text-gray-600 dark:text-gray-400 hero-subtitle">
+                            Design
+                        </p>
+                    </div>
+
+                    <div class="overflow-hidden mb-8">
+                        <p class="text-gray-600 dark:text-gray-400 max-w-md hero-desc">
+                            Crafting digital chaos into order. Specializing in bold aesthetics and minimalist precision
+                            for brands that dare to be different.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 hero-buttons">
+                        <a href="#work"
+                            class="inline-flex items-center px-8 py-4 bg-neon text-dark font-bold rounded-full hover:bg-neon-dark transition-all glow-hover">
+                            View Work
+                            <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a>
+                        <a href="#contact"
+                            class="inline-flex items-center px-8 py-4 border-2 border-gray-900 dark:border-white font-bold rounded-full hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-dark transition-all">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Hussain Image -->
+                <div class="relative hero-image-container">
+                    <div class="relative rounded-3xl overflow-hidden glass p-4 glow">
+                        <img src="assets/hussain.jpg" alt="Hussain - Graphic Designer"
+                            class="w-full h-[500px] lg:h-[600px] object-cover rounded-2xl"
+                            onerror="this.src='https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&h=1000&fit=crop'">
+                        <div class="absolute bottom-8 left-8 right-8 glass p-4 rounded-xl">
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Graphic Designer</p>
+                            <p class="font-semibold">Hussain Design</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Elements -->
+                    <div
+                        class="absolute -top-6 -right-6 w-24 h-24 bg-neon rounded-full flex items-center justify-center animate-float glow">
+                        <span class="font-bold text-dark text-sm">Let's Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <div class="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-neon rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Before Marquee -->
+    <div class="h-8 md:h-16"></div>
+
+    <!-- Services Marquee -->
+    <section class="py-8 bg-neon overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span class="inline-flex items-center space-x-8 text-dark font-display font-bold text-lg md:text-xl">
+                    <span>UI/UX</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>ART DIRECTION</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>MOTION GRAPHICS</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>TYPOGRAPHY</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>GRAPHIC DESIGN</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>BRANDING</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>UI/UX</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>ART DIRECTION</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>MOTION GRAPHICS</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>TYPOGRAPHY</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>GRAPHIC DESIGN</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span>BRANDING</span>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Works Section -->
+    <section id="work" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
+                <div>
+                    <p class="text-neon font-semibold mb-2 section-label">Portfolio</p>
+                    <h2 class="font-display font-bold text-4xl md:text-6xl section-title">SELECTED WORKS</h2>
+                </div>
+                <p class="text-gray-500 dark:text-gray-400 mt-4 md:mt-0">2022 — 2024</p>
+            </div>
+
+            <!-- Works Grid -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Work Item 1 -->
+                <div class="work-card group cursor-pointer" data-work="1">
+                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&h=600&fit=crop"
+                            alt="Neon Flux Project"
+                            class="w-full h-[400px] object-cover transition-transform duration-700">
+                        <div
+                            class="work-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="w-16 h-16 rounded-full bg-neon flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300">
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-dark"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl mb-1">Neon Flux</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Brand Identity • Web Design</p>
+                        </div>
+                        <span class="text-neon text-sm font-medium">2024</span>
+                    </div>
+                </div>
+
+                <!-- Work Item 2 -->
+                <div class="work-card group cursor-pointer md:mt-16" data-work="2">
+                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=600&fit=crop"
+                            alt="Editorial Project"
+                            class="w-full h-[400px] object-cover transition-transform duration-700">
+                        <div
+                            class="work-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="w-16 h-16 rounded-full bg-neon flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300">
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-dark"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl mb-1">Editorial 01</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Print • Layout</p>
+                        </div>
+                        <span class="text-neon text-sm font-medium">2024</span>
+                    </div>
+                </div>
+
+                <!-- Work Item 3 -->
+                <div class="work-card group cursor-pointer" data-work="3">
+                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop"
+                            alt="Chroma Project"
+                            class="w-full h-[400px] object-cover transition-transform duration-700">
+                        <div
+                            class="work-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="w-16 h-16 rounded-full bg-neon flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300">
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-dark"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl mb-1">Chroma</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Art Direction • 3D</p>
+                        </div>
+                        <span class="text-neon text-sm font-medium">2023</span>
+                    </div>
+                </div>
+
+                <!-- Work Item 4 -->
+                <div class="work-card group cursor-pointer md:mt-16" data-work="4">
+                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop"
+                            alt="FinTech App Project"
+                            class="w-full h-[400px] object-cover transition-transform duration-700">
+                        <div
+                            class="work-overlay absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="w-16 h-16 rounded-full bg-neon flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300">
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-dark"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl mb-1">FinTech App</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Product Design • UI</p>
+                        </div>
+                        <span class="text-neon text-sm font-medium">2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-16">
+                <a href="#"
+                    class="inline-flex items-center px-8 py-4 border-2 border-gray-900 dark:border-white font-bold rounded-full hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-dark transition-all">
+                    View All Projects
+                    <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motion/Reels Section -->
+    <section class="py-24 md:py-32 bg-dark text-white relative overflow-hidden">
+        <!-- Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark to-dark-lighter"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-neon/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Video Preview with Reel -->
+                <div class="reel-card relative">
+                    <div
+                        class="relative rounded-3xl overflow-hidden aspect-[9/16] max-w-sm mx-auto glass border border-white/10 shadow-2xl">
+                        <video id="showreel-video" src="assets/reel.mp4" class="w-full h-full object-cover" autoplay
+                            loop muted playsinline
+                            poster="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&h=1067&fit=crop">
+                        </video>
+
+                        <!-- Video Overlay -->
+                        <div
+                            class="video-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none">
+                        </div>
+
+                        <!-- Video Controls -->
+                        <div class="video-controls absolute bottom-6 left-6 right-6 z-10">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                                    <span class="text-xs font-medium">Motion Showreel 2024</span>
+                                </div>
+                                <button id="mute-toggle"
+                                    class="p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors z-30"
+                                    aria-label="Toggle sound">
+                                    <i data-lucide="volume-x" class="w-4 h-4" id="mute-icon"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-400">@hussain.design</span>
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <p class="text-neon font-semibold mb-4">Motion Design</p>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl mb-6">
+                        Motion in <span class="text-neon">Action.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Check out my latest motion graphics experiments and behind-the-scenes on Instagram. From kinetic
+                        typography to 3D loops, see how static designs come to life.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-neon font-semibold hover:underline group">
+                        Watch on Instagram
+                        <i data-lucide="arrow-right"
+                            class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image -->
+                <div class="relative about-image">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="assets/hussain.jpg" alt="Hussain - Graphic Designer"
+                            class="w-full h-[500px] lg:h-[600px] object-cover"
+                            onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop'">
+
+                        <!-- Enhanced Experience Badge -->
+                        <div class="absolute -bottom-4 -right-4 md:bottom-8 md:right-8 experience-badge-container">
+                            <div
+                                class="experience-badge bg-neon text-dark px-6 py-4 rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                                <div class="flex items-center space-x-3">
+                                    <div class="text-4xl font-black">5+</div>
+                                    <div class="text-left">
+                                        <div class="text-sm font-bold uppercase tracking-wider">Years</div>
+                                        <div class="text-xs opacity-80">Experience</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Badge glow effect -->
+                            <div class="absolute -inset-2 bg-neon/30 rounded-2xl blur-xl -z-10"></div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Element -->
+                    <div class="absolute -z-10 -bottom-6 -right-6 w-full h-full bg-neon/20 rounded-3xl"></div>
+                </div>
+
+                <!-- Content -->
+                <div class="about-content">
+                    <p class="text-neon font-semibold mb-4">About Me</p>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl mb-6">
+                        Not just pixels, but <span class="text-neon">personality.</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 text-lg mb-6 leading-relaxed">
+                        Hi, I'm <strong class="text-gray-900 dark:text-white">Hussain</strong>, a Graphic Designer who
+                        believes that great design happens at the intersection of structure and chaos.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                        With over 5 years of experience, I've helped brands find their voice through visual
+                        storytelling. I don't just make things look pretty—I solve problems with creative strategy. When
+                        I'm not designing, I'm probably curating playlists or laughing at my own jokes.
+                    </p>
+
+                    <!-- Skills with Theme Colors -->
+                    <div class="mb-8">
+                        <p class="text-sm text-gray-500 dark:text-gray-500 mb-4 font-semibold tracking-wider uppercase">
+                            Skills & Expertise</p>
+                        <div class="skills-container flex flex-wrap gap-3">
+                            <span class="skill-tag" data-skill="adobe">
+                                <i data-lucide="palette" class="w-4 h-4"></i>
+                                <span>Adobe Creative Suite</span>
+                            </span>
+                            <span class="skill-tag" data-skill="figma">
+                                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                                <span>Figma</span>
+                            </span>
+                            <span class="skill-tag" data-skill="blender">
+                                <i data-lucide="box" class="w-4 h-4"></i>
+                                <span>Blender 3D</span>
+                            </span>
+                            <span class="skill-tag" data-skill="motion">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                <span>Motion Design</span>
+                            </span>
+                            <span class="skill-tag" data-skill="typography">
+                                <i data-lucide="type" class="w-4 h-4"></i>
+                                <span>Typography</span>
+                            </span>
+                            <span class="skill-tag" data-skill="branding">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>Branding</span>
+                            </span>
+                            <span class="skill-tag" data-skill="ui">
+                                <i data-lucide="layout" class="w-4 h-4"></i>
+                                <span>UI/UX Design</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <a href="#contact"
+                        class="inline-flex items-center px-8 py-4 bg-neon text-dark font-bold rounded-full hover:bg-neon-dark transition-all glow-hover">
+                        Currently accepting new projects
+                        <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Large Text Section -->
+    <section class="py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="space-y-2 text-center">
+                <h2
+                    class="font-display font-black text-6xl md:text-8xl lg:text-9xl text-gray-200 dark:text-gray-800 tracking-tighter">
+                    CREATE</h2>
+                <h2
+                    class="font-display font-black text-6xl md:text-8xl lg:text-9xl text-gray-300 dark:text-gray-700 tracking-tighter">
+                    INSPIRE</h2>
+                <h2 class="font-display font-black text-6xl md:text-8xl lg:text-9xl text-neon/30 tracking-tighter">
+                    REPEAT</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-neon/5 to-transparent"></div>
+
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <p class="text-neon font-semibold mb-4">Get in Touch</p>
+            <h2 class="font-display font-bold text-4xl md:text-6xl lg:text-7xl mb-6">
+                Let's create something <span class="text-neon">legendary.</span>
+            </h2>
+            <p class="text-gray-600 dark:text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                Open for freelance projects and collaborations. Drop me a line if you want to elevate your brand.
+            </p>
+
+            <!-- Email -->
+            <a href="mailto:hello@hussain.design"
+                class="inline-block font-display font-bold text-2xl md:text-4xl hover:text-neon transition-colors mb-12">
+                hello@hussain.design
+            </a>
+
+            <!-- Social Links with Custom Icons -->
+            <div class="flex items-center justify-center space-x-8">
+                <a href="#"
+                    class="social-icon flex flex-col items-center space-y-2 text-gray-600 dark:text-gray-400 group">
+                    <div
+                        class="w-12 h-12 rounded-2xl overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <img src="assets/instagram.jfif" alt="Instagram" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs">Instagram</span>
+                </a>
+                <a href="#"
+                    class="social-icon flex flex-col items-center space-y-2 text-gray-600 dark:text-gray-400 group">
+                    <div
+                        class="w-12 h-12 rounded-2xl overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <img src="assets/behance.png" alt="Behance" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs">Behance</span>
+                </a>
+                <a href="#"
+                    class="social-icon flex flex-col items-center space-y-2 text-gray-600 dark:text-gray-400 group">
+                    <div
+                        class="w-12 h-12 rounded-2xl overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                        <img src="assets/linkedin.png" alt="LinkedIn" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-xs">LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Social Links in Footer with Custom Icons -->
+            <div class="flex items-center justify-center space-x-8 mb-8">
+                <a href="#"
+                    class="social-icon-footer group flex items-center space-x-3 text-gray-600 dark:text-gray-400 hover:text-neon transition-colors">
+                    <div
+                        class="w-8 h-8 rounded-xl overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <img src="assets/instagram.jfif" alt="Instagram" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-sm">Instagram</span>
+                </a>
+                <a href="#"
+                    class="social-icon-footer group flex items-center space-x-3 text-gray-600 dark:text-gray-400 hover:text-neon transition-colors">
+                    <div
+                        class="w-8 h-8 rounded-xl overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <img src="assets/behance.png" alt="Behance" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-sm">Behance</span>
+                </a>
+                <a href="#"
+                    class="social-icon-footer group flex items-center space-x-3 text-gray-600 dark:text-gray-400 hover:text-neon transition-colors">
+                    <div
+                        class="w-8 h-8 rounded-xl overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-md">
+                        <img src="assets/linkedin.png" alt="LinkedIn" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-sm">LinkedIn</span>
+                </a>
+            </div>
+
+            <div
+                class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-200 dark:border-gray-800">
+                <p class="text-sm text-gray-500 dark:text-gray-500">
+                    © 2024 Hussain Design. Built with passion and pixels.
+                </p>
+                <button id="back-to-top"
+                    class="mt-4 md:mt-0 w-10 h-10 rounded-full bg-neon flex items-center justify-center hover:bg-neon-dark transition-colors"
+                    aria-label="Back to top">
+                    <i data-lucide="arrow-up" class="w-5 h-5 text-dark"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Button -->
+    <button id="floating-contact-btn"
+        class="floating-contact-btn fixed bottom-8 right-8 w-16 h-16 bg-neon text-dark rounded-full shadow-2xl flex items-center justify-center hover:scale-110 hover:bg-neon-dark transition-all duration-300 z-50 glow"
+        aria-label="Open contact form">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </button>
+
+    <!-- Compact Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+            style="pointer-events: auto;"></div>
+
+        <!-- Modal Content -->
+        <div class="modal-content absolute inset-0 flex items-center justify-center p-4" style="pointer-events: none;">
+            <div class="modal-panel w-full max-w-md bg-white dark:bg-dark-lighter rounded-2xl p-6 shadow-2xl transform scale-95 opacity-0 transition-all duration-300"
+                style="pointer-events: auto;">
+                <!-- Close Button -->
+                <button id="modal-close"
+                    class="absolute top-3 right-3 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+                    aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Modal Header -->
+                <div class="mb-6">
+                    <h3 class="font-display font-bold text-xl mb-1">Let's Work Together</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Send me a message and let's create something
+                        amazing.</p>
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="name"
+                                class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-3 py-2.5 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-gray-700 focus:border-neon focus:ring-1 focus:ring-neon transition-all outline-none text-sm"
+                                placeholder="Your name">
+                        </div>
+
+                        <div>
+                            <label for="email"
+                                class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-3 py-2.5 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-gray-700 focus:border-neon focus:ring-1 focus:ring-neon transition-all outline-none text-sm"
+                                placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="subject"
+                            class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Subject</label>
+                        <select id="subject" name="subject"
+                            class="w-full px-3 py-2.5 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-gray-700 focus:border-neon focus:ring-1 focus:ring-neon transition-all outline-none text-sm cursor-pointer">
+                            <option value="">Select a subject</option>
+                            <option value="project">New Project</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="consultation">Consultation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message"
+                            class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Message</label>
+                        <textarea id="message" name="message" rows="3" required
+                            class="w-full px-3 py-2.5 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-gray-700 focus:border-neon focus:ring-1 focus:ring-neon transition-all outline-none resize-none text-sm"
+                            placeholder="Tell me about your project..."></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3 bg-neon text-dark font-bold rounded-lg hover:bg-neon-dark transition-all flex items-center justify-center gap-2 text-sm">
+                        <span>Send Message</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Direct Email Option -->
+                <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 text-center">
+                    <p class="text-xs text-gray-500 dark:text-gray-500 mb-1">Prefer email?</p>
+                    <a href="mailto:hello@hussain.design" class="text-neon font-semibold hover:underline text-sm">
+                        hello@hussain.design
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
